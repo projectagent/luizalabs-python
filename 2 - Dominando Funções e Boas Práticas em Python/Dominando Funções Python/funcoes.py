@@ -97,3 +97,30 @@ exibir_poema(
     autor= "Van Rossum", 
     ano = 1991 
     )
+
+def criar_carro ( modelo, ano, placa, /, marca, motor, combustivel):
+    print(modelo, ano, placa, marca, mortor, combustivel)
+
+# Positional-Only Parameters (/)
+# O / força com que os parâmetros seguintes (modelo, ano, placa) sejam passados apenas na ordem posicional.
+# Isso significa que não é permitido usar argumentos nomeados para esses parâmetros.
+# Por exemplo: criar_carro(modelo="Fusion", 2020, "ABC-1234") resultaria em um erro de sintaxe.
+
+# Keyword-Only Parameters (**kw_only)
+# Os parâmetros que vem depois do **kw_only (marca, mortor, combustivel) são obrigados a serem passados como argumentos nomeados.
+# Isso garante que o código que chama a função deixe explícito o que cada valor representa.
+
+# Exemplo de chamada válida:
+criar_carro("Fusion", 2020, "ABC-1234", marca="Ford", motor="V6", combustivel="Gasolina")
+
+def criar_carro2(*, modelo, ano, placa, motor, combustivel):
+    print(modelo, ano, placa, motor, combustivel)
+
+# Exemplo de chamada válida:
+criar_carro2(modelo="Fusion", ano=2020, placa="ABC-1234", motor="V6", combustivel="Gasolina")
+
+def criar_carro3(modelo, ano, placa, /, *, marca, motor, combustivel):
+    print(modelo, ano, placa, marca, motor, combustivel)
+
+# Exemplo de chamada válida:
+criar_carro3("Fusion", 2020, "ABC-1234", marca="Ford", motor="V6", combustivel="Gasolina")
